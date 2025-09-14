@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application</title>
+</head>
+<body>
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Villa Housing — Submit a House</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body { background:#f5f7fb; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .hero { background: linear-gradient(90deg, rgba(2,6,23,0.8), rgba(2,6,23,0.45)), url('https://source.unsplash.com/1600x900/?house,home'); background-size:cover; color:#fff; padding:60px 0; }
+    .card-img-preview { height:200px; object-fit:cover; border-radius: .5rem; }
+    .required { color:#d9534f; }
+    footer { background:#111827; color:#fff; padding:18px 0; margin-top:40px; }
+    .small-muted { font-size:0.9rem; color:#6c757d; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Villa Housing</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#submit-section">Add House</a></li>
+          <li class="nav-item"><a class="nav-link" href="#listings">Listings</a></li>
+          <li class="nav-item"><a class="nav-link" id="viewSubBtn" href="#">View Submissions</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container text-center">
+      <h1 class="display-5 fw-bold">Villa Housing — Add Your Property</h1>
+      <p class="lead my-3">Create a real listing and accept payments (Cash app, PayPal, or Bank Transfer). Customers will see the listing instantly.</p>
+      <a class="btn btn-light btn-lg" href="#submit-section">Create Listing</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container my-5">
+
+    <!-- SUBMIT FORM -->
+    <section id="submit-section" class="mb-5">
+      <div class="row">
+        <div class="col-lg-7">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title mb-3">Add a House Listing</h3>
+              
+
+              <form id="houseForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">Agent / Seller Full Name <span class="required">*</span></label>
+                  <input type="text" id="sellerName" class="form-control" required>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="sellerPhone" class="form-control" placeholder="+1 234 567 890" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Email <span class="required">*</span></label>
+                    <input type="email" id="sellerEmail" class="form-control" placeholder="you@example.com" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Property Title <span class="required">*</span></label>
+                  <input type="text" id="title" class="form-control" placeholder="e.g. Spacious 3-bed Apartment in Lekki" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Address <span class="required">*</span></label>
+                  <input type="text" id="address" class="form-control" placeholder="Street, City, State" required>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">Price (USD) <span class="required">*</span></label>
+                    <input type="number" id="price" class="form-control" min="0" placeholder="250000" required>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">Bedrooms</label>
+                    <input type="number" id="beds" class="form-control" min="0" placeholder="3">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">Bathrooms</label>
+                    <input type="number" id="baths" class="form-control" min="0" placeholder="2">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Payment Method <span class="required">*</span></label>
+                  <select id="paymentMethod" class="form-select" required>
+                    <option value="">-- Select --</option>
+                    <option value="cash app">Cash app</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="bank">Bank Transfer</option>
+                  </select>
+                </div>
+
+                <!-- conditional payment details -->
+                <div id="paypalDetails" class="mb-3 d-none">
+                  <label class="form-label">PayPal Email <span class="required">*</span></label>
+                  <input type="email" id="paypalEmail" class="form-control" placeholder="paypal@example.com">
+                </div>
+
+                <div id="bankDetails" class="mb-3 d-none">
+                  <label class="form-label">Bank Details <span class="required">*</span></label>
+                  <input type="text" id="bankInfo" class="form-control" placeholder="Bank name, account number, sort code">
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Payment Plan (months) — optional</label>
+                  <input type="number" id="months" class="form-control" min="0" placeholder="e.g. 12">
+                  <div class="form-text">If buyer chooses installments, enter number of months for repayment.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Why this house is special</label>
+                  <textarea id="description" class="form-control" rows="4" placeholder="Highlight features, neighborhood, etc."></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Upload Main Photo (jpg/png)</label>
+                  <input type="file" accept="image/*" id="photo" class="form-control">
+                  <div class="form-text">Image will be previewed and stored locally in browser (no server required).</div>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Submit Listing</button>
+                  <button type="button" id="clearBtn" class="btn btn-outline-secondary">Clear Form</button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW / HELP -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">Listing Preview</h5>
+              <div id="preview" class="mt-3">
+                <img src="https://source.unsplash.com/800x600/?home" alt="preview" class="card-img-preview mb-3 w-100">
+                <h4 id="previewTitle">No listing yet</h4>
+                <p id="previewAddress" class="small-muted">Fill the form to preview</p>
+                <p id="previewPrice" class="fw-bold"></p>
+                <p id="previewDesc"></p>
+                <p class="small-muted">When you submit, the listing will appear in the Listings section and be saved in your browser.</p>
+              </div>
+              <hr>
+              <h6 class="mb-2">Quick Actions</h6>
+              <button id="showListingsBtn" class="btn btn-outline-primary btn-sm mb-2"><i class="fas fa-list"></i> Go to Listings</button>
+              <button id="exportBtn" class="btn btn-outline-success btn-sm mb-2"><i class="fas fa-file-export"></i> Export JSON</button>
+              <p class="small-muted mt-2">Use Export JSON to download all stored listings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section id="listings" class="mb-5">
+      <h3 class="mb-4">Listings</h3>
+      <div id="listingsGrid" class="row g-4">
+        <!-- cards will be injected here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center">
+      <div class="d-flex justify-content-center gap-3 mb-2">
+        <a href="https://wa.me/18125601154" target="_blank" class="btn btn-success btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://facebook.com" target="_blank" class="btn btn-primary btn-sm"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="mailto:kelvin@kelvinhousing.com" class="btn btn-dark btn-sm"><i class="fas fa-envelope"></i> Email</a>
+      </div>
+      <small class="text-muted">Phone: +1 812-560-1154 • Villa Housing © 2025</small>
+    </div>
+  </footer>
+
+  <!-- SUBMISSION SUCCESS MODAL -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">Listing Submitted</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Thank you!</strong> Your house listing has been submitted and added to the public listings.</p>
+          <p class="small-muted">You can view it in the Listings section. Buyers can contact you using the phone or email you provided.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="#listings" class="btn btn-primary" data-bs-dismiss="modal">View Listings</a>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW SUBMISSIONS MODAL -->
+  <div class="modal fade" id="submissionsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Saved Submissions</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="submissionsList"></div>
+        </div>
+        <div class="modal-footer">
+          <button id="clearStorageBtn" type="button" class="btn btn-danger">Clear All Stored Listings</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- APP JS -->
+  <script>
+    // Simple client-side app to manage listings in localStorage
+    const form = document.getElementById('houseForm');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewAddress = document.getElementById('previewAddress');
+    const previewPrice = document.getElementById('previewPrice');
+    const previewDesc = document.getElementById('previewDesc');
+    const previewImg = document.querySelector('#preview img');
+    const paymentMethod = document.getElementById('paymentMethod');
+    const paypalDetails = document.getElementById('paypalDetails');
+    const bankDetails = document.getElementById('bankDetails');
+    const paypalEmail = document.getElementById('paypalEmail');
+    const bankInfo = document.getElementById('bankInfo');
+    const photoInput = document.getElementById('photo');
+    const listingsGrid = document.getElementById('listingsGrid');
+
+    const submissionsModalEl = document.getElementById('submissionsModal');
+    const submissionsModal = new bootstrap.Modal(submissionsModalEl);
+    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+
+    // helper: get saved listings
+    function getListings() {
+      const raw = localStorage.getItem('kelvin_listings');
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    // helper: save listings
+    function saveListings(arr) {
+      localStorage.setItem('kelvin_listings', JSON.stringify(arr));
+    }
+
+    // render listings into grid
+    function renderListings() {
+      const arr = getListings();
+      listingsGrid.innerHTML = arr.length ? arr.map((item, idx) => `
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="${item.photo || 'https://source.unsplash.com/800x600/?house'}" class="card-img-top" style="height:200px;object-fit:cover" alt="">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${escapeHtml(item.title)}</h5>
+              <p class="card-text small-muted mb-1">${escapeHtml(item.address)}</p>
+              <p class="fw-bold mb-2">$${Number(item.price).toLocaleString()}</p>
+              <p class="flex-grow-1">${escapeHtml(item.description || '')}</p>
+              <div class="mt-2 small-muted">Contact: <a href="tel:${encodeURI(item.phone)}">${escapeHtml(item.phone)}</a> • <a href="mailto:${encodeURI(item.email)}">${escapeHtml(item.email)}</a></div>
+            </div>
+          </div>
+        </div>
+      `).join('') : '<div class="col-12"><div class="alert alert-info">No listings yet. Add one using the form.</div></div>';
+    }
+
+    // escape to avoid injection in innerHTML
+    function escapeHtml(str='') {
+      return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    }
+
+    // update preview as user types
+    function updatePreview() {
+      const t = document.getElementById('title').value.trim();
+      const a = document.getElementById('address').value.trim();
+      const p = document.getElementById('price').value;
+      const d = document.getElementById('description').value.trim();
+
+      previewTitle.textContent = t || 'No title yet';
+      previewAddress.textContent = a || 'Address will appear here';
+      previewPrice.textContent = p ? ('$' + Number(p).toLocaleString()) : '';
+      previewDesc.textContent = d || '';
+    }
+
+    // show/hide conditional payment fields
+    paymentMethod.addEventListener('change', () => {
+      const val = paymentMethod.value;
+      paypalDetails.classList.toggle('d-none', val !== 'paypal');
+      bankDetails.classList.toggle('d-none', val !== 'bank');
+      if (val !== 'paypal') paypalEmail.value = '';
+      if (val !== 'bank') bankInfo.value = '';
+    });
+
+    // image preview handler
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return alert('Please upload an image file.');
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // sync preview on input changes
+    ['title','address','price','description'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePreview);
+    });
+
+    // form submit
+    form.addEventListener('submit', async (evt) => {
+      evt.preventDefault();
+      // gather values
+      const name = document.getElementById('sellerName').value.trim();
+      const phone = document.getElementById('sellerPhone').value.trim();
+      const email = document.getElementById('sellerEmail').value.trim();
+      const title = document.getElementById('title').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const price = document.getElementById('price').value.trim();
+      const beds = document.getElementById('beds').value.trim();
+      const baths = document.getElementById('baths').value.trim();
+      const method = paymentMethod.value;
+      const months = document.getElementById('months').value.trim();
+      const description = document.getElementById('description').value.trim();
+
+      // basic validation
+      if (!name || !phone || !email || !title || !address || !price || !method) {
+        return alert('Please fill all required fields marked with *');
+      }
+      if (method === 'paypal' && !paypalEmail.value.trim()) {
+        return alert('Please enter your PayPal email.');
+      }
+      if (method === 'bank' && !bankInfo.value.trim()) {
+        return alert('Please enter your bank details.');
+      }
+
+      // read image file as dataURL (optional)
+      let photoData = null;
+      const f = photoInput.files[0];
+      if (f) {
+        photoData = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = () => rej('Image read error');
+          r.readAsDataURL(f);
+        });
+      }
+
+      // build listing object
+      const listing = {
+        id: Date.now(),
+        sellerName: name,
+        phone,
+        email,
+        title,
+        address,
+        price: Number(price),
+        beds: beds ? Number(beds) : null,
+        baths: baths ? Number(baths) : null,
+        paymentMethod: method,
+        paypalEmail: paypalEmail.value.trim() || null,
+        bankInfo: bankInfo.value.trim() || null,
+        months: months ? Number(months) : null,
+        description,
+        photo: photoData,
+        createdAt: new Date().toISOString()
+      };
+
+      // save to localStorage
+      const arr = getListings();
+      arr.unshift(listing); // newest first
+      saveListings(arr);
+      renderListings();
+
+      // reset form and preview
+      form.reset();
+      previewImg.src = 'https://source.unsplash.com/800x600/?house';
+      updatePreview();
+
+      // show success modal
+      successModal.show();
+    });
+
+    // clear form
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (confirm('Clear the form?')) {
+        form.reset();
+        previewImg.src = 'https://source.unsplash.com/800x600/?house';
+        updatePreview();
+      }
+    });
+
+    // show listings button
+    document.getElementById('showListingsBtn').addEventListener('click', () => {
+      location.hash = '#listings';
+      window.scrollTo({ top: document.getElementById('listings').offsetTop - 80, behavior: 'smooth' });
+    });
+
+    // export JSON
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const arr = getListings();
+      const blob = new Blob([JSON.stringify(arr, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Villa_listings.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // open submissions modal
+    document.getElementById('viewSubBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      populateSubmissionsModal();
+      submissionsModal.show();
+    });
+
+    // populate submissions modal
+    function populateSubmissionsModal() {
+      const arr = getListings();
+      const container = document.getElementById('submissionsList');
+      if (!arr.length) {
+        container.innerHTML = '<div class="alert alert-info">No saved submissions.</div>';
+        return;
+      }
+      container.innerHTML = arr.map(item => `
+        <div class="card mb-3">
+          <div class="row g-0">
+            <div class="col-md-3">
+              <img src="${item.photo || 'https://source.unsplash.com/600x400/?home'}" class="img-fluid rounded-start" style="height:100%;object-fit:cover">
+            </div>
+            <div class="col-md-9">
+              <div class="card-body">
+                <h5 class="card-title">${escapeHtml(item.title)} — $${Number(item.price).toLocaleString()}</h5>
+                <p class="mb-1"><strong>Address:</strong> ${escapeHtml(item.address)}</p>
+                <p class="mb-1"><strong>Seller:</strong> ${escapeHtml(item.sellerName)} • ${escapeHtml(item.phone)} • <a href="mailto:${encodeURI(item.email)}">${escapeHtml(item.email)}</a></p>
+                <p class="mb-1"><strong>Payment Method:</strong> ${escapeHtml(item.paymentMethod)} ${item.paymentMethod === 'paypal' ? ' (PayPal: ' + escapeHtml(item.paypalEmail) + ')' : ''} ${item.paymentMethod === 'bank' ? ' (Bank: ' + escapeHtml(item.bankInfo) + ')' : ''}</p>
+                <p class="mb-1"><strong>Plan:</strong> ${item.months ? escapeHtml(item.months) + ' months' : 'N/A'}</p>
+                <p class="small-muted mb-0"><strong>Submitted:</strong> ${new Date(item.createdAt).toLocaleString()}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // clear storage
+    document.getElementById('clearStorageBtn').addEventListener('click', () => {
+      if (confirm('This will permanently delete all saved listings in this browser. Continue?')) {
+        localStorage.removeItem('kelvin_listings');
+        populateSubmissionsModal();
+        renderListings();
+      }
+    });
+
+    // initial render
+    document.addEventListener('DOMContentLoaded', () => {
+      renderListings();
+      updatePreview();
+    });
+  </script>
+</body>
+</html>
+ 
+</body>
+</html>
